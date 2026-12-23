@@ -72,6 +72,9 @@ CHAPTERS = [
     ("16", "neural-network-backprop", "16-神经网络与反向传播：从感知机到多层网络.md",
      ["6_1_perceptron_vs_mlp.py", "6_2_backprop_from_scratch.py",
       "6_3_vanishing_gradient.py", "6_4_width_and_activation.py", "6_5_visualization.py"]),
+    ("17", "cnn", "17-卷积神经网络：局部连接、权值共享与感受野.md",
+     ["6_1_conv2d_and_params.py", "6_2_edges_and_equivariance.py",
+      "6_3_receptive_field.py", "6_4_cnn_vs_mlp.py", "6_5_visualization.py"]),
 ]
 
 # 第 04 篇速查片段的运行前置数据（原文未包含，仅为可执行）

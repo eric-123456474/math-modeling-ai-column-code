@@ -2,12 +2,12 @@
 
 > Code companion to the CSDN column **数学建模 × AI：从经典模型到智能方法**
 >
-> *16 articles · 60 runnable Python snippets · every number in the articles is reproduced by the code in this repository*
+> *17 articles · 65 runnable Python snippets · every number in the articles is reproduced by the code in this repository*
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Articles](https://img.shields.io/badge/articles-16-orange)](https://blog.csdn.net/2501_93881005/category_13211941.html)
-[![Verified](https://img.shields.io/badge/verified-59%2F60%20runnable-brightgreen)](chapters)
+[![Verified](https://img.shields.io/badge/verified-64%2F65%20runnable-brightgreen)](chapters)
 
 ---
 
@@ -37,6 +37,7 @@ Each snippet is self-contained: it carries its own imports and data, runs in a f
 | 14 | Decision Tree and Random Forest | Hand-written CART, depth, variance, feature importance | [5 scripts](chapters/14-decision-tree-random-forest) |
 | 15 | Support Vector Machine | Dual QP, soft margin, kernel trick, hand-written RBF SVM | [5 scripts](chapters/15-svm) |
 | 16 | Neural Network and Backpropagation | Perceptron, backprop, vanishing gradients, width | [5 scripts](chapters/16-neural-network-backprop) |
+| 17 | Convolutional Neural Network | Local connectivity, weight sharing, receptive field | [5 scripts](chapters/17-cnn) |
 
 Chapters 01–03 are conceptual and contain no code.
 
@@ -60,7 +61,8 @@ math-modeling-ai-column-code/
 │   ├── 13-pca/                           Eigen/SVD, digits, denoising, linear autoencoder
 │   ├── 14-decision-tree-random-forest/   CART from scratch, depth, bagging, feature importance
 │   ├── 15-svm/                           Dual QP, soft margin, kernel trick, RBF SVM
-│   └── 16-neural-network-backprop/       Perceptron vs MLP, backprop, vanishing gradients, width
+│   ├── 16-neural-network-backprop/       Perceptron vs MLP, backprop, vanishing gradients, width
+│   └── 17-cnn/                           Hand-written conv2d, edge kernels, equivariance, receptive field
 ├── tools/
 │   └── sync.py                           Re-extract snippets from the article sources and publish
 ├── requirements.txt
@@ -91,7 +93,7 @@ Plotting scripts write a PNG into the working directory, so generated images are
 
 ### Verification
 
-All 60 snippets were checked end to end (Python 3.13, NumPy 2.4, scikit-learn 1.9, headless Matplotlib). 59 of them run to completion with the packages in `requirements.txt`, and the numbers they print match the tables and figures in the articles — for example, the hand-written CART reaches `0.8583` test accuracy against sklearn's `0.8667`, the RBF SVM duality is verified against `scipy.optimize.minimize`, and the two-layer network backpropagates with a maximum relative gradient error of `1.71e-09`. The remaining snippet is a PyTorch tensor demo, syntax-checked but not executed here because `torch` is not part of the base environment.
+All 65 snippets were checked end to end (Python 3.13, NumPy 2.4, scikit-learn 1.9, headless Matplotlib). 64 of them run to completion with the packages in `requirements.txt`, and the numbers they print match the tables and figures in the articles — for example, the hand-written CART reaches `0.8583` test accuracy against sklearn's `0.8667`, the RBF SVM duality is verified against `scipy.optimize.minimize`, and the two-layer network backpropagates with a maximum relative gradient error of `1.71e-09`. The remaining snippet is a PyTorch tensor demo, syntax-checked but not executed here because `torch` is not part of the base environment.
 
 The toolchain snippets in chapter 04 are API cheat sheets in the original article; a small, clearly marked data preamble was added so that they also run here. The article code itself is unchanged.
 
@@ -133,6 +135,7 @@ The toolchain snippets in chapter 04 are API cheat sheets in the original articl
 | 14 | 决策树与随机森林 | 手写 CART、深度、方差、特征重要性 | [5 个脚本](chapters/14-decision-tree-random-forest) |
 | 15 | 支持向量机 | 对偶 QP、软间隔、核技巧、手写 RBF SVM | [5 个脚本](chapters/15-svm) |
 | 16 | 神经网络与反向传播 | 感知机、反向传播、梯度消失、宽度 | [5 个脚本](chapters/16-neural-network-backprop) |
+| 17 | 卷积神经网络 | 局部连接、权值共享、感受野、池化 | [5 个脚本](chapters/17-cnn) |
 
 第 01–03 篇为概念与地图类文章，不含代码。
 
@@ -153,7 +156,8 @@ math-modeling-ai-column-code/
 │   ├── 13-pca/                           特征值/SVD、手写数字、降噪、线性自编码器
 │   ├── 14-decision-tree-random-forest/   手写 CART、深度实验、集成方差、特征重要性
 │   ├── 15-svm/                           对偶 QP、软间隔、核技巧、RBF SVM
-│   └── 16-neural-network-backprop/       感知机 vs 单隐层、手写反传、梯度消失、宽度实验
+│   ├── 16-neural-network-backprop/       感知机 vs 单隐层、手写反传、梯度消失、宽度实验
+│   └── 17-cnn/                           手写卷积、边缘核、平移等变、感受野与池化
 ├── tools/
 │   └── sync.py                           从文章源文件重新抽取代码并发布
 ├── requirements.txt
@@ -184,7 +188,7 @@ python chapters/16-neural-network-backprop/6_2_backprop_from_scratch.py
 
 ### 四、验证结果
 
-仓库内 60 个代码片段全部核对过（Python 3.13、NumPy 2.4、scikit-learn 1.9、Matplotlib 无界面后端），其中 59 个用 `requirements.txt` 里的依赖即可跑通，打印结果与文章中的数值表逐字一致。例如：手写 CART 的测试准确率 `0.8583` 与 sklearn 的 `0.8667` 对照；RBF 核 SVM 的对偶解与 `scipy.optimize.minimize` 的解互相验证；两层网络的手写反向传播与数值梯度最大相对误差 `1.71e-09`。剩下 1 个是 PyTorch 张量与自动微分示例，仅做了语法检查，本机未安装 `torch`。
+仓库内 65 个代码片段全部核对过（Python 3.13、NumPy 2.4、scikit-learn 1.9、Matplotlib 无界面后端），其中 64 个用 `requirements.txt` 里的依赖即可跑通，打印结果与文章中的数值表逐字一致。例如：手写 CART 的测试准确率 `0.8583` 与 sklearn 的 `0.8667` 对照；RBF 核 SVM 的对偶解与 `scipy.optimize.minimize` 的解互相验证；两层网络的手写反向传播与数值梯度最大相对误差 `1.71e-09`。剩下 1 个是 PyTorch 张量与自动微分示例，仅做了语法检查，本机未安装 `torch`。
 
 第 04 篇的工具链片段在原文中是 API 速查写法，仓库内为其补了一小段变量未定义时所需的前置数据（已用注释标出），正文代码未做任何改动。
 
